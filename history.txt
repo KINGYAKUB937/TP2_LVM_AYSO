@@ -1,0 +1,38 @@
+    1  sudo apt update
+    2  sudo apt install lvm2
+    3  sudo fdisk -l
+    4  sudo pvcreate /dev/sdb /dev/sdc /dev/sdd
+    5  sudo vgcreate nodocentral /dev/sdb /dev/sdc /dev/sdd
+    6  sudo vgs
+    7  sudo lvcreate -n sitios -L 3G nodocentral
+    8  sudo lvcreate -n salvas -L 5G nodocentral
+    9  sudo lvs
+   10  sudo lvextend -L +1G /dev/nodocentral/sitios
+   11  sudo lvs
+   12  sudo mkfs.ext4 /dev/nodocentral/sitios
+   13  sudo mkfs.ext4 /dev/nodocentral/salvas
+   14  sudo resize2fs /dev/nodocentral/sitios
+   15  sudo mkdir -p /mnt/sitios /mnt/salvas
+   16  sudo mount /dev/nodocentral/sitios/mnt/sitios
+   17  sudo mount /dev/nodocentral/sitios /mnt/sitios
+   18  sudo mount /dev/nodocentral/salvas  /mnt/salvas
+   19  echo "Archivo de prueba" > /mnt/sitios/prueba.txt
+   20  sudo echo "Archivo de prueba" > /mnt/sitios/prueba.txt
+   21  echo "Archivo de prueba" | sudo tee /mnt/sitios/prueba.txt
+   22  cat /mnt/sitios/prueba.txt
+   23  sudo umount /mnt/sitios /mnt/salvas
+   24  sudo lvremove /dev/nodocentral/sitios
+   25  sudo lvremove /dev/nodocentral/salvas
+   26  sudo vgremove nodocentral
+   27  sudo pvremove /dev/sdb /dev/sdc /dev/sdd
+   28  sudo fdisk /dev/sdd
+   29  sudo partprobe
+   30  sudo mkfs.ext4 /dev/sdd1 /dev/sdd2 /dev/sdd3 /dev/sdd4 /dev/sdd5
+   31  sudo mkdir -p /mnt/p1 /mnt/p2 /mnt/p3 /mnt/p4 /mnt/p5
+   32  sudo mount /dev/sdd1 /mnt/p1
+   33  sudo mount /dev/sd2 /mnt/p2
+   34  sudo mount /dev/sdd2 /mnt/p2
+   35  sudo mount /dev/sdd3 /mnt/p3
+   36  sudo mount /dev/sdd4 /mnt/p4
+   37  sudo mount /dev/sdd5 /mnt/p5
+   38  history > history.txt
